@@ -176,5 +176,5 @@ $('seasonList').innerHTML=data.seasons.length?data.seasons.map(seasonMarkup).joi
 $('recordsTable').innerHTML=pt.length?`<div style="overflow:auto"><table class="table"><thead><tr><th>Player</th><th>Party pts</th><th>Boards</th><th>Wins</th><th>Stars</th><th>Avg / board</th></tr></thead><tbody>${data.players.map(p=>{let a=pt.find(x=>x.id===p.id),b=kt.find(x=>x.id===p.id),c=tt.find(x=>x.id===p.id);return `<tr><td><b>${esc(p.name)}</b></td><td>${a?.pts||0}</td><td>${a?.games||0}</td><td>${a?.wins||0}</td><td>${a?.stars||0}</td><td>${a?.avg?.toFixed(1)||'0.0'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Your club records will appear here.</div>';
 buildRivals()}
 function deleteRecord(type,id){if(!confirm('Delete this result?'))return;data[type]=data[type].filter(x=>x.id!==id);persist()}
-characters.forEach(c=>$('newCharacter').add(new Option(c,c)));$('boardDate').value=ensureActiveSeason();render();buildPartyRows();buildKartRows();buildTennisForm();
+characters.forEach(c=>$('newCharacter').add(new Option(c,c)));ensureActiveSeason();localStorage.setItem(KEY,JSON.stringify(data));render();buildPartyRows();buildKartRows();buildTennisForm();
 </script></body></html>
