@@ -5,9 +5,9 @@
 <meta name="theme-color" content="#f5f4f0"><title>Party Club — Mario Hub</title>
 <style>
 .official-art{display:flex;align-items:center;gap:14px;margin:15px 0 18px;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.official-art img{width:112px;height:76px;object-fit:contain;flex:none}
+.official-art-icon{width:112px;height:76px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e94343,#9c2028);font-size:43px}
 .official-art b{display:block;font-size:13px}.official-art small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.official-art a{color:var(--red);text-decoration:none}
-@media(max-width:700px){.official-art{gap:9px;padding:9px 11px}.official-art img{width:88px;height:66px}}
+@media(max-width:700px){.official-art{gap:9px;padding:9px 11px}.official-art-icon{width:88px;height:66px;font-size:36px}}
 :root{color-scheme:light;--bg:#f5f4f0;--panel:#fff;--ink:#202124;--muted:#85878d;--line:#e9e8e3;--red:#e94343;--red2:#ffeded;--gold:#f2b93b;--green:#299b72;--blue:#4d83d8;--shadow:0 12px 35px rgba(30,32,36,.07);--radius:23px}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111214;--panel:#1c1e22;--ink:#f4f4f2;--muted:#9a9da5;--line:#303238;--red:#ff6262;--red2:#382324;--gold:#eebc4e;--green:#4bc49a;--blue:#79a6f0;--shadow:0 12px 35px rgba(0,0,0,.22)}}
 :root[data-theme="light"]{color-scheme:light} :root[data-theme="dark"]{color-scheme:dark}
@@ -53,7 +53,7 @@ body{background:radial-gradient(ellipse at 90% -10%,#35232b 0,transparent 35%),v
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="brandmark">★</div><div><div class="brandname">PARTY CLUB</div><div class="brandtag">Your crew. Your universe.</div></div></div><div class="topright"><span class="badge" id="currentSeasonLabel">SEASON</span><button class="round" onclick="toggleTheme()" title="Appearance">◐</button><button class="round" onclick="exportData()" title="Backup">↥</button><button class="round" onclick="$('importFile').click()" title="Restore backup">↧</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></div></header>
 <section class="hero"><div class="eyebrow">Welcome to your Mario Hub</div><h1>Game night.<br>Settled properly.</h1><p>One crew. One league. Endless rivalries.</p><div class="herofoot"><span class="pill" id="heroGames">0 games logged</span><span class="pill" id="heroPlayers">0 friends</span><span class="pill" id="heroSeason">No active season</span></div></section>
-<section class="official-art" aria-label="Super Mario character artwork"><img src="https://www.nintendo.com/eu/media/images/08_content_images/others_2/characterhubs/supermariohub/mariocharacters/MarioHub_Characters_artwork_chars_mob.png" alt="Official Super Mario character lineup" loading="lazy"><div><b>The Mushroom Kingdom crew</b><small>Official character artwork · <a href="https://www.nintendo.com/en-gb/Games/Characters-hub/Super-Mario-Hub/Characters-2493286.html" target="_blank" rel="noopener">Nintendo character gallery</a></small></div></section>
+<section class="official-art" aria-label="Party Club artwork"><div class="official-art-icon" aria-hidden="true">🍄</div><div><b>The Mushroom Kingdom crew</b><small>One crew. One league. Endless rivalries.</small></div></section>
 <nav class="nav" id="nav"><button class="active" data-tab="home">Home</button><button data-tab="party">★ Party</button><button data-tab="history">History</button><button data-tab="players">Players</button></nav>
 <main>
 <section id="home" class="page"><div class="sectionhead"><div><h2>Your hub</h2><div class="sub">Your private Mario Party league.</div></div><button class="btn" onclick="showTab('party')">＋ New result</button></div><div class="grid" id="homeStats"></div>
